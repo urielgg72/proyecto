@@ -3,18 +3,14 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
-
-class GoogleLoginController extends Controller
-{
-    //
-}
-
 use Laravel\Socialite\Facades\Socialite;
 use App\Models\User;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Str; 
 
-class GoogleLoginController extends Controller
+class GoogleLoginController extends Controller 
 {
+    
     public function redirectToGoogle()
     {
         return Socialite::driver('google')->redirect();
@@ -30,13 +26,14 @@ class GoogleLoginController extends Controller
             ], [
                 'name' => $googleUser->getName(),
                 'google_id' => $googleUser->getId(),
-                'password' => bcrypt(Str::random(10)), // Se recomienda tener una contraseña por si acaso
+                'password' => bcrypt(Str::random(10)), 
             ]);
 
             Auth::login($user);
 
             return redirect('/dashboard');
         } catch (\Exception $e) {
+        
             return redirect('/login')->withErrors(['google' => 'Error al iniciar sesión con Google.']);
         }
     }
