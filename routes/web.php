@@ -2,6 +2,13 @@
 
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\GoogleLoginController; 
+
+// Ruta para iniciar el proceso de login (redirige a Google)
+Route::get('auth/google', [GoogleLoginController::class, 'redirectToGoogle'])->name('login.google');
+
+// Ruta de callback que Google llama después de la autenticación
+Route::get('auth/google/callback', [GoogleLoginController::class, 'handleGoogleCallback']);
 
 Route::get('/', function () {
     return view('welcome');
